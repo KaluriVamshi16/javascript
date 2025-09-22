@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Four-column Articles with Themes</title>
+  <link rel="stylesheet" href="styles1.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Latest Articles</h1>
+      <small>Click a button to change article + page theme</small>
+    </div>
+
+    <div class="grid">
+      <article class="article-card" data-theme="theme1">
+        <img src="css.png" alt="CSS Grid">
+        <h2>Understanding CSS Grid</h2>
+        <p>CSS Grid simplifies complex layouts and helps build responsive interfaces with fewer hacks.</p>
+        <div class="card-footer">
+          <span>Author: Vamshi</span>
+          <button class="toggle-btn">Apply Theme</button>
+        </div>
+      </article>
+
+      <article class="article-card" data-theme="theme2">
+        <img src="java.webp" alt="JavaScript Patterns">
+        <h2>Modern JavaScript Patterns</h2>
+        <p>Explore modern JavaScript patterns such as modules, async/await, and composition over inheritance.</p>
+        <div class="card-footer">
+          <span>Author: Vamshi</span>
+          <button class="toggle-btn">Apply Theme</button>
+        </div>
+      </article>
+
+      <article class="article-card" data-theme="theme3">
+        <img src="webforms.png" alt="Web Forms">
+        <h2>Accessible Web Forms</h2>
+        <p>Build forms everyone can use: labels, error states, keyboard navigation, and ARIA support.</p>
+        <div class="card-footer">
+          <span>Author: Vamshi</span>
+          <button class="toggle-btn">Apply Theme</button>
+        </div>
+      </article>
+
+      <article class="article-card" data-theme="theme4">
+        <img src="performanceoptimize.png" alt="Performance">
+        <h2>Performance Optimization</h2>
+        <p>Reduce load time: lazy-loading, code-splitting, image optimization, and minimal critical CSS.</p>
+        <div class="card-footer">
+          <span>Author: Vamshi</span>
+          <button class="toggle-btn">Apply Theme</button>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <script>
+    // Handle theme switching
+    document.addEventListener('click', function(e) {
+      const btn = e.target.closest('.toggle-btn');
+      if (!btn) return;
+
+      const article = btn.closest('.article-card');
+      const theme = article.dataset.theme;
+
+      // Remove old theme classes from body and articles
+      document.body.classList.remove('theme1','theme2','theme3','theme4');
+      document.querySelectorAll('.article-card').forEach(card => {
+        card.classList.remove('active');
+      });
+
+      // Apply new theme to body and clicked article
+      document.body.classList.add(theme);
+      article.classList.add('active');
+    });
+  </script>
+</body>
+</html>
